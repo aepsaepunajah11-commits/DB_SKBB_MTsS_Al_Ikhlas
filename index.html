@@ -312,7 +312,8 @@
 
 <script>
   const DEFAULT_LOGO = "./logo-mts.jpg";
-  let GAS_URL = localStorage.getItem("skbb_gas_url") || "";
+ const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzH8jRfHTc-Md0fOqQKWLUnS-k5msl8_btEDneM6YJxZhNtOSwZuJSnpn-HKpxBIRY/exec";
+let GAS_URL = (localStorage.getItem("skbb_gas_url") || "").trim() || DEFAULT_GAS_URL;
   let savedLogo = localStorage.getItem("skbb_logo") || DEFAULT_LOGO;
   let students = JSON.parse(localStorage.getItem("skbb_students") || "[]");
   let currentFotoBase64 = "";
