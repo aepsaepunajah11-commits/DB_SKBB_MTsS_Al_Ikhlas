@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKBB - MTsS Al Ikhlas Ciater</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header small { opacity: 0.9; font-size: 0.85rem; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary-dark); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin: 8px 0 4px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem;
+    }
+    textarea { resize: vertical; min-height: 55px; }
+    .btn {
+      display: inline-block; padding: 9px 14px; border: none; border-radius: 6px; font-weight: 600;
+      cursor: pointer; font-size: 0.85rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .status-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; background: rgba(255,255,255,0.2);
+    }
+    .list-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+    .list-table th, .list-table td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
+    .list-table th { background: #f8fafc; color: #475569; }
+    .thumb { width: 32px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; background: #f1f5f9; }
+
+    .paper-wrap { overflow-x: auto; }
+    .paper {
+      background: #fff; width: 210mm; min-height: 297mm; padding: 15mm 20mm; margin: 0 auto;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12); color: #000;
+      font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5;
+    }
+    .kop {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 18px; gap: 12px;
+    }
+    .kop-logo { width: 78px; height: 78px; object-fit: contain; flex-shrink: 0; }
+    .kop-spacer { width: 78px; flex-shrink: 0; }
+    .kop-text { flex: 1; text-align: center; }
+    .kop-text h2, .kop-text p { margin: 1px 0; }
+    .kop-text .yayasan { font-size: 11pt; font-weight: bold; }
+    .kop-text .madrasah { font-size: 14.5pt; font-weight: bold; }
+    .kop-text .nsm { font-size: 10pt; font-weight: bold; }
+    .kop-text .alamat { font-size: 9.5pt; }
+    .judul-surat { text-align: center; margin: 18px 0 14px; }
+    .judul-surat h4 { margin: 0; font-size: 13pt; text-decoration: underline; letter-spacing: 0.5px; }
+    .judul-surat p { margin: 2px 0 0; font-size: 11pt; }
+    .bio-table { width: 100%; border-collapse: collapse; margin: 12px 0 12px 24px; }
+    .bio-table td { padding: 2.5px 4px; vertical-align: top; }
+    .bio-table .col-label { width: 185px; }
+    .bio-table .col-sep { width: 14px; }
+    .isi-surat { text-align: justify; text-indent: 36px; margin: 10px 0; }
+    .isi-surat-no-indent { text-align: justify; margin: 10px 0; }
+    .ttd-section { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 32px; }
+    .pas-foto-box {
+      width: 3cm; height: 4cm; border: 1px solid #000; display: flex; align-items: center;
+      justify-content: center; overflow: hidden; font-size: 9pt; text-align: center; color: #555;
+      margin-left: 24px;
+    }
+    .pas-foto-box img { width: 100%; height: 100%; object-fit: cover; }
+    .ttd-box { width: 240px; text-align: left; }
+    .ttd-space { height: 70px; }
+
+    @media print {
+      body { background: #fff; }
+      header, .no-print { display: none !important; }
+      .container { display: block; margin: 0; padding: 0; }
+      .paper { box-shadow: none; width: 100%; min-height: auto; padding: 10mm 15mm; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div>
+    <h1>Aplikasi SKBB Siswa Kelas 9 — MTsS Al Ikhlas</h1>
+    <small>Kecamatan Ciater, Kabupaten Subang | NSM: 121232130007</small>
+  </div>
+  <div>
+    <span id="syncStatus" class="status-badge">Belum Terhubung ke Sheets</span>
+    <button class="btn btn-secondary btn-sm" onclick="toggleConfig()">⚙ Pengaturan Logo & Google Sheets</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="no-print">
+    <div id="configCard" class="card" style="display:none;">
+      <h2>Pengaturan Logo & Google Sheets</h2>
+      <label>Upload Logo Madrasah (Override Lokal)</label>
+      <input type="file" id="logoInput" accept="image/*" onchange="handleLogoUpload(event)" />
+      <div style="display:flex; gap:8px; align-items:center; margin-top:6px;">
+        <img id="logoPreviewConfig" style="width:45px; height:45px; object-fit:contain; border:1px solid #cbd5e1; border-radius:4px; padding:2px; background:#fff;" />
+        <button class="btn btn-secondary btn-sm" onclick="resetLogoDefault()">Pakai logo-mts.jpg</button>
+      </div>
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;" />
+      <label>URL Google Apps Script (Web App)</label>
+      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="actions">
+        <button class="btn btn-primary btn-sm" onclick="saveGasUrl()">Simpan & Muat Data</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadFromSheets()">🔄 Sinkron Ulang</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tambah / Edit Data Siswa Kelas 9</h2>
+      <input type="hidden" id="editId" />
+      <label>Nama Lengkap Siswa</label>
+      <input type="text" id="nama" placeholder="Contoh: Ahmad Fauzi" />
+      <div class="row-2">
+        <div>
+          <label>NISN</label>
+          <input type="text" id="nisn" placeholder="009xxxxxxx" />
+        </div>
+        <div>
+          <label>NIS</label>
+          <input type="text" id="nis" placeholder="2324.xx.xxx" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Tempat, Tgl Lahir</label>
+          <input type="text" id="tempatTglLahir" placeholder="Subang, 12 Mei 2011" />
+        </div>
+        <div>
+          <label>Jenis Kelamin</label>
+          <select id="jenisKelamin">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Kelas</label>
+          <select id="kelas">
+            <option value="IX-A (Sembilan A)">IX-A</option>
+            <option value="IX-B (Sembilan B)">IX-B</option>
+          </select>
+        </div>
+        <div>
+          <label>Nama Orang Tua / Wali</label>
+          <input type="text" id="namaOrtu" placeholder="Contoh: Bpk. Hidayat" />
+        </div>
+      </div>
+      <label>Alamat</label>
+      <textarea id="alamat" placeholder="Kp. Neglasari RT 01/01 Desa Neglasari Kec. Ciater Kab. Subang"></textarea>
+      <div class="row-2">
+        <div>
+          <label>Nomor Surat</label>
+          <input type="text" id="noSurat" value=".../MTs.10.13.007/PP.00.5/06/2026" />
+        </div>
+        <div>
+          <label>Tanggal Surat</label>
+          <input type="text" id="tglSurat" value="Ciater, 15 Juni 2026" />
+        </div>
+      </div>
+      <label>Upload Foto Siswa (3x4)</label>
+      <input type="file" id="fotoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
+      <div id="fotoPreviewWrap" style="margin-top:6px; display:none;">
+        <img id="fotoPreviewForm" class="thumb" style="width:60px;height:80px;" />
+        <button class="btn btn-secondary btn-sm" onclick="clearPhoto()">Hapus Foto</button>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="saveStudent()">💾 Simpan Siswa</button>
+        <button class="btn btn-secondary" onclick="resetForm()">Batal / Baru</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Upload Massal Data Siswa (CSV)</h2>
+      <p style="font-size:0.78rem; color:var(--muted); margin:0 0 8px;">
+        Format kolom CSV: <code>Nama,NISN,NIS,TempatTglLahir,JenisKelamin,NamaOrtu,Alamat,Kelas</code>
+      </p>
+      <input type="file" id="csvInput" accept=".csv" onchange="importCSV(event)" />
+    </div>
+
+    <div class="card">
+      <h2>Daftar Siswa (<span id="countSiswa">0</span>)</h2>
+      <input type="text" id="searchInput" placeholder="Cari nama atau NISN..." oninput="renderList()" />
+      <div style="max-height: 280px; overflow-y: auto;">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Nama / NISN</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.9rem; font-weight:600;">Pratinjau Dokumen Surat (A4)</span>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="paper-wrap">
+      <div class="paper" id="printArea">
+        <div class="kop">
+          <img id="pLogo" class="kop-logo" alt="Logo MTsS Al Ikhlas" />
+          <div class="kop-text">
+            <p class="yayasan">YAYASAN AL IKHLAS</p>
+            <h2 class="madrasah">MADRASAH TSANAWIYAH SWASTA (MTsS) AL IKHLAS</h2>
+            <p class="nsm">NSM: 121232130007</p>
+            <p class="alamat">Alamat: Desa Neglasari, Kecamatan Ciater, Kabupaten Subang, Jawa Barat</p>
+          </div>
+          <div class="kop-spacer"></div>
+        </div>
+
+        <div class="judul-surat">
+          <h4>SURAT KETERANGAN BERKELAKUAN BAIK</h4>
+          <p>Nomor: <span id="pNoSurat">.../MTs.10.13.007/PP.00.5/06/2026</span></p>
+        </div>
+
+        <p class="isi-surat-no-indent">
+          Yang bertanda tangan di bawah ini Kepala Madrasah Tsanawiyah Swasta (MTsS) Al Ikhlas Kecamatan Ciater Kabupaten Subang menerangkan dengan sebenarnya bahwa:
+        </p>
+
+        <table class="bio-table">
+          <tr>
+            <td class="col-label">Nama Lengkap</td>
+            <td class="col-sep">:</td>
+            <td><strong id="pNama">______________________________</strong></td>
+          </tr>
+          <tr>
+            <td class="col-label">NISN / NIS</td>
+            <td class="col-sep">:</td>
+            <td><span id="pNisn">-</span> / <span id="pNis">-</span></td>
+          </tr>
+          <tr>
+            <td class="col-label">Tempat, Tanggal Lahir</td>
+            <td class="col-sep">:</td>
+            <td id="pTtl">-</td>
+          </tr>
+          <tr>
+            <td class="col-label">Jenis Kelamin</td>
+            <td class="col-sep">:</td>
+            <td id="pJk">-</td>
+          </tr>
+          <tr>
+            <td class="col-label">Kelas</td>
+            <td class="col-sep">:</td>
+            <td id="pKelas">IX (Sembilan)</td>
+          </tr>
+          <tr>
+            <td class="col-label">Nama Orang Tua / Wali</td>
+            <td class="col-sep">:</td>
+            <td id="pOrtu">-</td>
+          </tr>
+          <tr>
+            <td class="col-label">Alamat</td>
+            <td class="col-sep">:</td>
+            <td id="pAlamat">-</td>
+          </tr>
+        </table>
+
+        <p class="isi-surat">
+          Bahwa nama tersebut di atas adalah benar-benar siswa kelas 9 (sembilan) pada Madrasah Tsanawiyah Swasta (MTsS) Al Ikhlas Kecamatan Ciater Kabupaten Subang yang selama mengikuti pendidikan di madrasah ini senantiasa <strong>berkelakuan baik</strong>, patuh pada tata tertib madrasah, serta tidak pernah terlibat dalam penyalahgunaan narkoba maupun tindak pidana lainnya.
+        </p>
+        <p class="isi-surat">
+          Surat keterangan ini diberikan sebagai salah satu persyaratan bagi yang bersangkutan untuk <strong>melanjutkan pendidikan ke jenjang sekolah yang lebih tinggi</strong> (SMA/SMK/MA/sederajat).
+        </p>
+        <p class="isi-surat">
+          Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.
+        </p>
+
+        <div class="ttd-section">
+          <div class="pas-foto-box" id="pFotoBox">
+            <span>Pas Foto<br>3 x 4</span>
+          </div>
+          <div class="ttd-box">
+            <p style="margin:0;"><span id="pTglSurat">Ciater, 15 Juni 2026</span></p>
+            <p style="margin:0;">Kepala MTsS Al Ikhlas,</p>
+            <div class="ttd-space"></div>
+            <p style="margin:0; font-weight:bold; text-decoration:underline;">Karya, S.Pd.I</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_LOGO = "./logo-mts.jpg";
+  let GAS_URL = localStorage.getItem("skbb_gas_url") || "";
+  let savedLogo = localStorage.getItem("skbb_logo") || DEFAULT_LOGO;
+  let students = JSON.parse(localStorage.getItem("skbb_students") || "[]");
+  let currentFotoBase64 = "";
+
+  function applyLogo() {
+    const pLogo = document.getElementById("pLogo");
+    pLogo.onerror = function() { this.src = ""; };
+    pLogo.src = savedLogo;
+    document.getElementById("logoPreviewConfig").src = savedLogo;
+  }
+
+  function handleLogoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      savedLogo = evt.target.result;
+      localStorage.setItem("skbb_logo", savedLogo);
+      applyLogo();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetLogoDefault() {
+    savedLogo = DEFAULT_LOGO;
+    localStorage.removeItem("skbb_logo");
+    document.getElementById("logoInput").value = "";
+    applyLogo();
+  }
+
+  applyLogo();
+  document.getElementById("gasUrlInput").value = GAS_URL;
+  updateSyncBadge(GAS_URL ? "Siap Sinkron (Sheets)" : "Mode Lokal (Offline)");
+  renderList();
+  if (students.length > 0) selectStudent(students[0].id);
+  if (GAS_URL) loadFromSheets();
+
+  function toggleConfig() {
+    const el = document.getElementById("configCard");
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  }
+
+  function updateSyncBadge(text) {
+    document.getElementById("syncStatus").textContent = text;
+  }
+
+  function saveGasUrl() {
+    GAS_URL = document.getElementById("gasUrlInput").value.trim();
+    localStorage.setItem("skbb_gas_url", GAS_URL);
+    if (GAS_URL) loadFromSheets();
+    else updateSyncBadge("Mode Lokal (Offline)");
+  }
+
+  async function loadFromSheets() {
+    if (!GAS_URL) return;
+    updateSyncBadge("Memuat dari Sheets...");
+    try {
+      const res = await fetch(GAS_URL);
+      const json = await res.json();
+      if (json.status === "success") {
+        students = json.data || [];
+        localStorage.setItem("skbb_students", JSON.stringify(students));
+        renderList();
+        if (students.length > 0) selectStudent(students[0].id);
+        updateSyncBadge("Tersinkron Google Sheets ✓");
+      }
+    } catch (e) {
+      updateSyncBadge("Gagal terhubung ke Sheets");
+      console.error(e);
+    }
+  }
+
+  async function syncToSheet(payload) {
+    if (!GAS_URL) return;
+    updateSyncBadge("Menyimpan ke Sheets...");
+    try {
+      await fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      updateSyncBadge("Tersinkron Google Sheets ✓");
+    } catch (e) {
+      updateSyncBadge("Gagal kirim ke Sheets");
+    }
+  }
+
+  function handlePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxW = 240;
+        const scale = maxW / img.width;
+        canvas.width = maxW;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        currentFotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
+        document.getElementById("fotoPreviewForm").src = currentFotoBase64;
+        document.getElementById("fotoPreviewWrap").style.display = "block";
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearPhoto() {
+    currentFotoBase64 = "";
+    document.getElementById("fotoInput").value = "";
+    document.getElementById("fotoPreviewWrap").style.display = "none";
+  }
+
+  function saveStudent() {
+    const nama = document.getElementById("nama").value.trim();
+    if (!nama) return alert("Nama siswa wajib diisi!");
+
+    const editId = document.getElementById("editId").value;
+    const data = {
+      id: editId || String(Date.now()),
+      nama: nama,
+      nisn: document.getElementById("nisn").value.trim(),
+      nis: document.getElementById("nis").value.trim(),
+      tempatTglLahir: document.getElementById("tempatTglLahir").value.trim(),
+      jenisKelamin: document.getElementById("jenisKelamin").value,
+      kelas: document.getElementById("kelas").value,
+      namaOrtu: document.getElementById("namaOrtu").value.trim(),
+      alamat: document.getElementById("alamat").value.trim(),
+      noSurat: document.getElementById("noSurat").value.trim(),
+      tglSurat: document.getElementById("tglSurat").value.trim(),
+      foto: currentFotoBase64
+    };
+
+    if (editId) {
+      const idx = students.findIndex(s => s.id === editId);
+      if (idx > -1) students[idx] = data;
+      syncToSheet({ action: "update", data: data });
+    } else {
+      students.push(data);
+      syncToSheet({ action: "add", data: data });
+    }
+
+    localStorage.setItem("skbb_students", JSON.stringify(students));
+    renderList();
+    selectStudent(data.id);
+    resetForm();
+  }
+
+  function resetForm() {
+    document.getElementById("editId").value = "";
+    document.getElementById("nama").value = "";
+    document.getElementById("nisn").value = "";
+    document.getElementById("nis").value = "";
+    document.getElementById("tempatTglLahir").value = "";
+    document.getElementById("namaOrtu").value = "";
+    document.getElementById("alamat").value = "";
+    clearPhoto();
+  }
+
+  function editStudent(id) {
+    const s = students.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById("editId").value = s.id;
+    document.getElementById("nama").value = s.nama;
+    document.getElementById("nisn").value = s.nisn;
+    document.getElementById("nis").value = s.nis;
+    document.getElementById("tempatTglLahir").value = s.tempatTglLahir;
+    document.getElementById("jenisKelamin").value = s.jenisKelamin;
+    document.getElementById("kelas").value = s.kelas;
+    document.getElementById("namaOrtu").value = s.namaOrtu;
+    document.getElementById("alamat").value = s.alamat;
+    document.getElementById("noSurat").value = s.noSurat;
+    document.getElementById("tglSurat").value = s.tglSurat;
+    currentFotoBase64 = s.foto || "";
+    if (currentFotoBase64) {
+      document.getElementById("fotoPreviewForm").src = currentFotoBase64;
+      document.getElementById("fotoPreviewWrap").style.display = "block";
+    } else {
+      clearPhoto();
+    }
+    selectStudent(id);
+  }
+
+  function deleteStudent(id) {
+    if (!confirm("Hapus data siswa ini?")) return;
+    students = students.filter(s => s.id !== id);
+    localStorage.setItem("skbb_students", JSON.stringify(students));
+    syncToSheet({ action: "delete", id: id });
+    renderList();
+  }
+
+  function selectStudent(id) {
+    const s = students.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById("pNama").textContent = s.nama || "-";
+    document.getElementById("pNisn").textContent = s.nisn || "-";
+    document.getElementById("pNis").textContent = s.nis || "-";
+    document.getElementById("pTtl").textContent = s.tempatTglLahir || "-";
+    document.getElementById("pJk").textContent = s.jenisKelamin || "-";
+    document.getElementById("pKelas").textContent = s.kelas || "IX";
+    document.getElementById("pOrtu").textContent = s.namaOrtu || "-";
+    document.getElementById("pAlamat").textContent = s.alamat || "-";
+    document.getElementById("pNoSurat").textContent = s.noSurat || ".../MTs.10.13.007/PP.00.5/06/2026";
+    document.getElementById("pTglSurat").textContent = s.tglSurat || "Ciater, 15 Juni 2026";
+    const fotoBox = document.getElementById("pFotoBox");
+    if (s.foto) fotoBox.innerHTML = `<img src="${s.foto}" alt="Pas Foto" />`;
+    else fotoBox.innerHTML = `<span>Pas Foto<br>3 x 4</span>`;
+  }
+
+  function renderList() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const tbody = document.getElementById("studentTableBody");
+    tbody.innerHTML = "";
+    const filtered = students.filter(s =>
+      (s.nama || "").toLowerCase().includes(q) || (s.nisn || "").includes(q)
+    );
+    document.getElementById("countSiswa").textContent = students.length;
+    filtered.forEach(s => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${s.foto ? `<img src="${s.foto}" class="thumb" />` : `<div class="thumb"></div>`}</td>
+        <td>
+          <strong>${s.nama}</strong><br>
+          <small style="color:#64748b">${s.nisn || "-"} | ${s.kelas || ""}</small>
+        </td>
+        <td>
+          <button class="btn btn-primary btn-sm" onclick="selectStudent('${s.id}')">Pilih</button>
+          <button class="btn btn-secondary btn-sm" onclick="editStudent('${s.id}')">Edit</button>
+          <button class="btn btn-danger" onclick="deleteStudent('${s.id}')">Hapus</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function importCSV(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const lines = evt.target.result.split(/\r?\n/);
+      const newItems = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",");
+        if (!cols[0] || !cols[0].trim()) continue;
+        newItems.push({
+          id: String(Date.now() + i),
+          nama: (cols[0] || "").trim(),
+          nisn: (cols[1] || "").trim(),
+          nis: (cols[2] || "").trim(),
+          tempatTglLahir: (cols[3] || "").trim(),
+          jenisKelamin: (cols[4] || "Laki-laki").trim(),
+          namaOrtu: (cols[5] || "").trim(),
+          alamat: (cols[6] || "").trim(),
+          kelas: (cols[7] || "IX-A (Sembilan A)").trim(),
+          noSurat: document.getElementById("noSurat").value.trim(),
+          tglSurat: document.getElementById("tglSurat").value.trim(),
+          foto: ""
+        });
+      }
+      if (newItems.length > 0) {
+        students = students.concat(newItems);
+        localStorage.setItem("skbb_students", JSON.stringify(students));
+        syncToSheet({ action: "bulk_import", data: newItems });
+        renderList();
+        alert(`Berhasil mengimpor ${newItems.length} siswa!`);
+      }
+    };
+    reader.readAsText(file);
+  }
+</script>
+</body>
+</html>
